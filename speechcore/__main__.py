@@ -1,4 +1,4 @@
-"""Run a synthetic experiment or process an aligned six-channel WAV."""
+"""Offline Russian and English speech processing."""
 
 import argparse
 import json
@@ -76,17 +76,42 @@ def main():
         command.add_argument("--auto-align", action="store_true",
                              help="Estimate stable playback delay with the synthetic gate")
         command.add_argument("--strength", type=float, default=1.0)
+    transcribe = actions.add_parser("transcribe", help="Recognize one mono PCM16 utterance at 16 kHz")
+    transcribe.add_argument("source", type=Path)
+    transcribe.add_argument("--lang", choices=("auto", "en", "ru"), default="auto")
+    transcribe.add_argument("--backend", choices=("vosk", "v39"), default="vosk")
+    say = actions.add_parser("say", help="Synthesize a new mono WAV with the local Piper CLI")
+    say.add_argument("--lang", choices=("ru", "en"), required=True)
+    say.add_argument("--text", required=True)
+    say.add_argument("--output", type=Path, required=True)
+    for command in (say, transcribe):
+        command.add_argument("--models", type=Path, default=Path("models"))
     args = parser.parse_args()
-    if not 0 <= args.strength <= 1:
+    if hasattr(args, "strength") and not 0 <= args.strength <= 1:
         parser.error("strength must be in [0, 1]")
     try:
-        if args.action == "demo":
+        if args.action == "say":
+            from .synthesis import SpeechSynthesizer
+
+            report = SpeechSynthesizer(args.models).say(args.text, args.lang, args.output)
+            print(json.dumps(report, ensure_ascii=False, indent=2))
+        elif args.action == "transcribe":
+            from .recognition.local import LocalRecognizer, research_transcript
+
+            if args.backend == "v39":
+                if args.lang != "auto":
+                    parser.error("The research backend requires --lang auto")
+                report = research_transcript(args.models, args.source)
+            else:
+                report = LocalRecognizer(args.models, args.lang).transcribe(args.source)
+            print(json.dumps(report, ensure_ascii=False, indent=2))
+        elif args.action == "demo":
             print(json.dumps(experiment(args.seed, args.delay_ms, args.strength, args.auto_align), indent=2))
         else:
             details = process_file(args.source, args.destination, args.strength, args.auto_align)
             if details is not None:
                 print(json.dumps(details, indent=2))
-    except (OSError, ValueError, EOFError, wave.Error) as error:
+    except (OSError, ValueError, EOFError, wave.Error, RuntimeError, ImportError) as error:
         parser.error(str(error))
 
 

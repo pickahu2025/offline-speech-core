@@ -17,3 +17,16 @@
 !/.github/
 !/.github/workflows/
 !/.github/workflows/tests.yml
+!/speechcore/recognition/
+!/speechcore/recognition/*.py
+!/speechcore/synthesis/
+!/speechcore/synthesis/*.py
+!/speechcore/assets.json
+!/tests/test_speech.py
+!/tests/test_inference.py
+!/README.en.md
+!/docs/metrics.md
+!/docs/speech.md
+!/requirements-speech.txt
+!/requirements-research.txt
+!/docs/wer.svg
