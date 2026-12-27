@@ -54,3 +54,9 @@ assert text == "юю"
 ```
 
 The last column is blank. The returned score averages retained frame maxima and is not a calibrated probability. For inference, the caller must provide a model with a run method that accepts feature and length tensors and returns batched frame scores. No model loader is bundled.
+
+## Optional models
+
+[Delay alignment](speechcore/delay.py) uses normalized correlation and a small logistic gate. Passing `--auto-align` to either command adjusts the reference before residual suppression. The default path keeps its original input. [Training](speechcore/train_delay.py) synthesizes input pairs locally. [The model report](docs/models.md) covers acceptance errors, signal quality and limits.
+
+[The optional VAD utility](speechcore/vad.py) fetches a pinned Silero graph only on explicit request. Its local scoring path uses 512 samples per step and carries a 64-sample context. This model detects speech activity and is independent of the CTC interface.

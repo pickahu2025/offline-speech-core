@@ -2,7 +2,7 @@
 
 Offline speech processing components for acoustic echo suppression, multichannel audio and streaming speech systems.
 
-[Инструкция на русском](docs/usage.md) · [Задача и данные](docs/task.md) · [История v3–v39](docs/history.md) · [Module guide](DESIGN.md)
+[Инструкция на русском](docs/usage.md) · [Задача и данные](docs/task.md) · [История v3–v39](docs/history.md) · [Модели](docs/models.md) · [Module guide](DESIGN.md)
 
 ## The engineering problem
 
@@ -48,6 +48,24 @@ The filter compares the signal against one- and two-hop playback delays. At 16 k
 
 These are synthetic engineering checks. They do not establish speech recognition accuracy, performance in a physical room or device latency.
 
+## Optional delay alignment
+
+The correlation estimator searches delays from 0 to 100 ms. A small logistic model trained entirely on generated noise rejects unreliable candidates. Its [six parameters](speechcore/delay_gate.json) are included. On 400 new synthetic examples the gate accepted 195/200 usable and 1/200 unusable shifts. With more strongly correlated noise these figures fell to 148/183 usable and rose to 14/217 unusable. [Training and limitations](docs/models.md).
+
+```bash
+python -m speechcore demo --delay-ms 80 --auto-align
+python -m speechcore.train_delay
+```
+
+| Delay | Baseline reduction | With alignment |
+|---:|---:|---:|
+| 20 ms | 19.02 dB | 19.02 dB |
+| 30 ms | 5.57 dB | 19.35 dB |
+| 40 ms | 19.19 dB | 19.19 dB |
+| 80 ms | 0.00 dB | 19.19 dB |
+
+Results use the same seed and signal as the sweep above. The gain comes from correcting the lag. The learned gate decides when to trust that correction.
+
 ## Process a local file
 
 ```bash
@@ -58,14 +76,24 @@ Use a six-channel 16 kHz PCM16 WAV you have permission to process. Channel indic
 
 The file command processes a complete clip in memory. The separate streaming classes support block-level experimentation. Neither the CLI nor the tests make network requests.
 
+## Optional voice activity detection
+
+To score the mono output, install ONNX Runtime and fetch [Silero VAD](https://github.com/snakers4/silero-vad) once. The downloader verifies size and SHA-256 before writing. Scoring runs offline and prints a JSON record per frame.
+
+```bash
+python -m pip install onnxruntime==1.22.1
+python -m speechcore.vad fetch
+python -m speechcore.vad score output.wav
+```
+
 ## Scope
 
 - [Design and module guide](DESIGN.md) explains the spectral estimator, streaming state and decoder interfaces.
 - [Tests](tests/test_pipeline.py) use generated signals, temporary wave files and constructed score matrices.
-- The acoustic encoder, trained parameters, synthesis engine and datasets are outside this edition. Transcribing arbitrary speech requires a compatible encoder supplied by the caller.
+- The speech encoder, private checkpoint files, synthesis engine and datasets are outside this edition. Transcribing arbitrary speech requires a compatible encoder supplied by the caller.
 
 ## Distribution
 
-This source snapshot includes no pretrained models, recorded samples, third-party datasets or bundled dependency binaries. Install [NumPy](https://numpy.org/doc/stable/license.html) and [SciPy](https://github.com/scipy/scipy/blob/v1.17.0/LICENSE.txt) separately under their respective terms. No open-source license is granted for this snapshot.
+Only the synthetic delay gate ships with the source. Recorded samples, third-party models, datasets and dependency binaries are excluded. Silero VAD is available separately under its own MIT license. Install [NumPy](https://numpy.org/doc/stable/license.html) and [SciPy](https://github.com/scipy/scipy/blob/v1.17.0/LICENSE.txt) separately under their respective terms. No open-source license is granted for this snapshot.
 
 Development included AI-assisted coding and testing.

@@ -1,0 +1,17 @@
+{
+  "features": [
+    "peak",
+    "signed_support",
+    "competitor",
+    "minimum_support",
+    "agreement"
+  ],
+  "coefficients": [
+    -7.27331655,
+    0.46832191,
+    93.86717687,
+    -28.22607269,
+    9.44392302,
+    1.00220124
+  ]
+}

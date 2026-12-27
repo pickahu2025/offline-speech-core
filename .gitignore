@@ -11,3 +11,6 @@
 !/docs/task.md
 !/docs/history.md
 !/docs/usage.md
+!/speechcore/delay_gate.json
+!/tests/test_models.py
+!/docs/models.md
