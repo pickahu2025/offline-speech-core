@@ -1,0 +1,13 @@
+*
+!/.gitignore
+!/README.md
+!/DESIGN.md
+!/requirements.txt
+!/speechcore/
+!/speechcore/*.py
+!/tests/
+!/tests/test_pipeline.py
+!/docs/
+!/docs/task.md
+!/docs/history.md
+!/docs/usage.md

@@ -1,0 +1,3 @@
+RATE = 16000
+HOP = 320
+SEC = HOP / RATE
