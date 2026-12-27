@@ -1,0 +1,59 @@
+name: Offline speech checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Unit and integration tests
+        run: python -m unittest discover -s tests -v
+      - name: Verify model reproducibility
+        run: |
+          python - <<'PY'
+          import numpy as np
+          from speechcore.delay import parameters
+          from speechcore.train_delay import fit
+          np.testing.assert_allclose(fit(), parameters(), atol=1e-4, rtol=0)
+          PY
+      - name: Exercise command line
+        run: |
+          python -m speechcore demo
+          python -m speechcore demo --delay-ms 80 --auto-align
+      - name: Verify optional Silero inference on generated silence
+        if: github.event_name != 'pull_request'
+        run: |
+          python -m pip install onnxruntime==1.22.1
+          python -m speechcore.vad fetch
+          python -m speechcore.vad verify
+          python - <<'PY'
+          import json
+          import subprocess
+          import sys
+          import wave
+          with wave.open("silence.wav", "wb") as wav:
+              wav.setparams((1, 2, 16000, 0, "NONE", ""))
+              wav.writeframes(bytes(32000))
+          scores = subprocess.check_output(
+              [sys.executable, "-m", "speechcore.vad", "score", "silence.wav"], text=True
+          )
+          rows = [json.loads(line) for line in scores.splitlines()]
+          assert len(rows) == 32 and rows[-1]["end_s"] == 1
+          assert all(0 <= r["speech_probability"] <= 1 for r in rows)
+          PY
