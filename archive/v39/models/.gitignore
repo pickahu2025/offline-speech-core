@@ -1,0 +1,10 @@
+/*.tar.bz2
+/sherpa-*/
+/v3_ctc.int8.onnx
+/giga_features.onnx
+/english_v8.onnx
+/ru_RU-*
+/en_US-*
+/speechocean_train.txt
+/.prepare-*/
+*.part

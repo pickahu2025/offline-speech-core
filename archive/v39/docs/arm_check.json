@@ -1,0 +1,38 @@
+{
+  "scope": "arm64 packaging smoke test, release candidate",
+  "target": "arm64",
+  "host": "x86_64",
+  "profile": "default",
+  "archive_sha256": "4794ca6f6eefce9d2b6edfd4261fc0dea507d0e92da0c574cdbbd8ad91db0d46",
+  "archive_bytes": 900455429,
+  "validated_payload_files": 112,
+  "model_bytes": 1179764024,
+  "doctor": {
+    "status": "ok",
+    "machine": "x86_64",
+    "python": "3.12.16",
+    "profile": "default",
+    "offline": true,
+    "logical_cpus": 1,
+    "models_verified": 35
+  },
+  "network": "disabled by doctor",
+  "inference_on_arm": false,
+  "aarch64_pip_dry_run": [
+    "cffi-2.1.1",
+    "flatbuffers-26.12.11",
+    "kaldi_native_fbank-1.24.0",
+    "numpy-2.3.5",
+    "onnxruntime-1.32.0",
+    "packaging-26.4",
+    "pathvalidate-3.3.1",
+    "piper-tts-1.9.2",
+    "protobuf-7.37.1",
+    "pycparser-3.12",
+    "scipy-1.17.0",
+    "sherpa-onnx-core-2.0.4",
+    "sherpa_onnx-2.0.4",
+    "soundfile-0.14.0",
+    "typing_extensions-4.16.0"
+  ]
+}

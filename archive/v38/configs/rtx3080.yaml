@@ -1,0 +1,16 @@
+data:
+  seed: 51
+  jobs: 4
+  validation: 0.15
+  mixtures: 5
+  stop_copies: 12
+device: cuda
+threads: 2
+hidden: 96
+batch: 128
+chunk: 192
+epochs: 12
+patience: 6
+learning_rate: 0.003
+amp: true
+snapshots: true

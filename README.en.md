@@ -4,6 +4,10 @@
 
 Offline Russian and English speech recognition, synthesis and acoustic echo suppression. The original robot prototype had to hear a person interrupt a spoken response while the microphones picked up motor noise, speech and room reflections.
 
+**Research archive** · [System map](archive/README.md) · [v39 runtime](archive/v39/src/speechlab) · [Training scripts from v38](archive/v38/README.md) · [Evaluation](archive/v39/evaluation)
+
+The archive covers six-channel streaming, interrupt detection, training, evaluation and ARM packaging. Its full configuration requires private parameters. The quick start below works independently with public models.
+
 ## Quick start
 
 Tested on Linux x86-64 with Python 3.12. On Windows use Ubuntu in WSL2. The initial download needs an internet connection. Recognition and synthesis run locally on CPU.
@@ -131,6 +135,6 @@ python -m speechcore.vad score output.wav
 
 ## Distribution
 
-Only the synthetic delay gate ships with the source. Recorded samples, third-party models, datasets and dependency binaries are excluded. Silero VAD is available separately under its own MIT license. Install [NumPy](https://numpy.org/doc/stable/license.html) and [SciPy](https://github.com/scipy/scipy/blob/v1.17.0/LICENSE.txt) separately under their respective terms. No open-source license is granted for this snapshot.
+The repository includes the synthetic delay gate and an archived copy of Silero VAD under the [Silero Team MIT license](archive/v39/models/Silero-LICENSE.txt). Recordings, restricted checkpoints, external voices and datasets are excluded. Install [NumPy](https://numpy.org/doc/stable/license.html) and [SciPy](https://github.com/scipy/scipy/blob/v1.17.0/LICENSE.txt) separately under their respective terms. No open-source license is granted for this snapshot.
 
 Development included AI-assisted coding and testing.

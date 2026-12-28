@@ -1,0 +1,53 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "speechlab-speech"
+version = "0.39.0"
+description = "Offline bilingual speech pipeline for six-channel robot audio"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+  "numpy==2.3.5", "scipy==1.17.0", "soundfile==0.14.0",
+  "onnxruntime==1.32.0", "sherpa-onnx==2.0.4", "piper-tts==1.9.2",
+  "kaldi-native-fbank==1.24.0",
+]
+
+[project.scripts]
+speechlab = "speechlab.cli:main"
+
+[project.optional-dependencies]
+prepare = ["onnx==1.20.1"]
+microphone = ["sounddevice>=0.5,<0.6"]
+dev = ["pytest>=8,<10", "pytest-cov>=6", "ruff", "mypy", "radon"]
+training = ["torch>=2.8", "onnx==1.20.1", "scikit-learn>=1.5"]
+research = ["wordfreq==3.1.1"]
+evaluation = ["faster-whisper>=1.1,<2"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = [".", "src"]
+markers = [
+ "unit: isolated component",
+ "integration: multiple components",
+ "models: local model weights",
+ "dataset: original private dataset",
+ "performance: timed runs",
+ "arm: target device only",
+ "regression: equivalence and change checks",
+]
+
+[tool.ruff]
+target-version = "py312"
+[tool.ruff.lint]
+select = ["E4","E7","E9","F","I"]
+
+[tool.mypy]
+python_version = "3.12"
+ignore_missing_imports = true
+follow_imports = "silent"
+files = ["src/speechlab/core/config.py","src/speechlab/core/events.py","src/speechlab/audio/source.py","src/speechlab/runtime/engine.py","src/speechlab/cli.py"]

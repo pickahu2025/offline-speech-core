@@ -1,0 +1,81 @@
+[application]
+profile = "default"
+model_dir = "../models"
+offline = true
+
+[audio]
+sample_rate = 16000
+channels = 6
+frame_ms = 20
+sample_format = "int16"
+
+[resources]
+asr_cpu_cores = 2
+asr_memory_mb = 2000
+tts_cpu_cores = 2
+tts_memory_mb = 1000
+
+[frontend]
+quantized = false
+residual_echo = false
+nearfield = false
+cleanup = "off"
+focus = "off"
+rescue = "off"
+enhancement = "off"
+scene = "both"
+duplex_mode = "array"
+sentence_echo = true
+playback_guard = true
+adaptive = false
+
+[recognition]
+fast_route = false
+profile = "balanced"
+russian_mode = "boost"
+english_context = "guarded"
+preview_mode = "cascade"
+short_language = true
+recovery = "supported"
+prefill = "guarded"
+
+[segmentation]
+endpoint_ms = 280
+timing = "fixed"
+release_policy = "guarded"
+sensitive = true
+aligned = true
+context_mode = "ambient"
+opening_mode = "dual"
+hold = true
+trim_pause = true
+pace = true
+carry = true
+brief_carry = true
+
+[commands]
+early_check = false
+pulse = false
+consensus_pulse = false
+interrupt_mode = "isolated"
+experimental_detector = false
+
+[addressing]
+enabled = true
+presence_mode = "density"
+
+[synthesis]
+engine = "piper"
+profile = "precise_trim"
+russian_voice = "ru_RU-denis-medium"
+english_voice = "en_US-ljspeech-medium"
+
+[experiments]
+ctc_rescoring = false
+language_probe = false
+english_second_pass = false
+
+[telemetry]
+enabled = true
+save_events = false
+save_audio = false

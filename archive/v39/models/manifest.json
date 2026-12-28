@@ -1,0 +1,1156 @@
+{
+  "schema_version": 1,
+  "models": {
+    "command_detector": {
+      "path": "acoustic.onnx",
+      "version": "sha256:998e1864ca0939e9",
+      "format": "onnx",
+      "size": 155711,
+      "sha256": "998e1864ca0939e9e237484df0d35ac01e4126b04daf10148fa166adc0c4f318",
+      "source": "local",
+      "license": "LicenseRef-Private-Review-Required",
+      "inputs": [
+        "features",
+        "memory"
+      ],
+      "outputs": [
+        "logits",
+        "next_memory"
+      ],
+      "preparation": {
+        "method": "bundled"
+      },
+      "profiles": [
+        "asr",
+        "default",
+        "dev",
+        "raspberry_pi"
+      ]
+    },
+    "command_parameters": {
+      "path": "acoustic.json",
+      "version": "sha256:c01641efc0f565cf",
+      "format": "json",
+      "size": 999,
+      "sha256": "c01641efc0f565cf633f5ee888ea7edae6477a55da406d13d0d631cf4bdc5073",
+      "source": "local",
+      "license": "LicenseRef-Private-Review-Required",
+      "inputs": [
+        "detector metadata"
+      ],
+      "outputs": [
+        "threshold, hidden size, checksum"
+      ],
+      "preparation": {
+        "method": "bundled"
+      },
+      "profiles": [
+        "asr",
+        "default",
+        "dev",
+        "raspberry_pi"
+      ]
+    },
+    "speech_boundary": {
+      "path": "boundary_12.onnx",
+      "version": "sha256:26df2037af2c4893",
+      "format": "onnx",
+      "size": 154267,
+      "sha256": "26df2037af2c489317899412b87182a2c793161225eafcf63955375301f87c70",
+      "source": "local",
+      "license": "LicenseRef-Private-Review-Required",
+      "inputs": [
+        "x",
+        "h"
+      ],
+      "outputs": [
+        "scores",
+        "next"
+      ],
+      "preparation": {
+        "method": "bundled"
+      },
+      "profiles": [
+        "asr",
+        "default",
+        "dev",
+        "raspberry_pi"
+      ]
+    },
+    "short_command": {
+      "path": "commands.npz",
+      "version": "sha256:8a37f2ee0c920e90",
+      "format": "npz",
+      "size": 127241,
+      "sha256": "8a37f2ee0c920e90f7569f148ee01804bb5c8d87fb8737bfc923bf2e0c22e45b",
+      "source": "local",
+      "license": "LicenseRef-Private-Review-Required",
+      "inputs": [
+        "3106 pooled embeddings"
+      ],
+      "outputs": [
+        "9 command logits"
+      ],
+      "preparation": {
+        "method": "bundled"
+      },
+      "profiles": [
+        "asr",
+        "default",
+        "dev",
+        "raspberry_pi"
+      ]
+    },
+    "context_selector": {
+      "path": "context20.npz",
+      "version": "sha256:6b2ff427443070e0",
+      "format": "npz",
+      "size": 76405,
+      "sha256": "6b2ff427443070e06571aa52c23c8d972ef689f6538d516bcccfe1ddd97274ab",
+      "source": "local",
+      "license": "LicenseRef-Private-Review-Required",
+      "inputs": [
+        "280 onset features"
+      ],
+      "outputs": [
+        "start decision"
+      ],
+      "preparation": {
+        "method": "bundled"
+      },
+      "profiles": [
+        "asr",
+        "default",
+        "dev",
+        "raspberry_pi"
+      ]
+    },
+    "english_adapter": {
+      "path": "ctc_04.npz",
+      "version": "sha256:e402328ec2917ae2",
+      "format": "npz",
+      "size": 182236,
+      "sha256": "e402328ec2917ae2aa53fe8b504387b22764c5eb451b3b17429c14a2f72ad73b",
+      "source": "local",
+      "license": "LicenseRef-Private-Review-Required",
+      "inputs": [
+        "512-dimensional state"
+      ],
+      "outputs": [
+        "1025 CTC residuals"
+      ],
+      "preparation": {
+        "method": "bundled"
+      },
+      "profiles": [
+        "build"
+      ]
+    },
+    "duplex": {
+      "path": "duplex.onnx",
+      "version": "sha256:59c6dc292700a9ea",
+      "format": "onnx",
+      "size": 412941,
+      "sha256": "59c6dc292700a9eaf7925db917b7f2f4c7c71d970c8d3ae3da5faa75a857384a",
+      "source": "local",
+      "license": "LicenseRef-Private-Review-Required",
+      "inputs": [
+        "x",
+        "h"
+      ],
+      "outputs": [
+        "y",
+        "hn"
+      ],
+      "preparation": {
+        "method": "bundled"
+      },
+      "profiles": [
+        "asr",
+        "default",
+        "dev",
+        "raspberry_pi"
+      ]
+    },
+    "frontend": {
+      "path": "frontend.npz",
+      "version": "sha256:b5b5aaf0d4278e76",
+      "format": "npz",
+      "size": 48308,
+      "sha256": "b5b5aaf0d4278e76b04237b96605c603a2547cb53c79638b97e572f202104559",
+      "source": "local",
+      "license": "LicenseRef-Private-Review-Required",
+      "inputs": [
+        "4 microphone signals and reference"
+      ],
+      "outputs": [
+        "echo estimate"
+      ],
+      "preparation": {
+        "method": "bundled"
+      },
+      "profiles": [
+        "asr",
+        "default",
+        "dev",
+        "raspberry_pi"
+      ]
+    },
+    "intent": {
+      "path": "intents.npz",
+      "version": "sha256:561932fc4b03f491",
+      "format": "npz",
+      "size": 311332,
+      "sha256": "561932fc4b03f49154b7028bb8778dcbfb628ea87c0f13c4fcf31112cb8ab9fa",
+      "source": "local",
+      "license": "LicenseRef-Private-Review-Required",
+      "inputs": [
+        "4642 pooled features"
+      ],
+      "outputs": [
+        "16 intent logits"
+      ],
+      "preparation": {
+        "method": "bundled"
+      },
+      "profiles": [
+        "asr",
+        "default",
+        "dev",
+        "raspberry_pi"
+      ]
+    },
+    "language_head": {
+      "path": "lid_06.npz",
+      "version": "sha256:5dcbc0e8bf2636fd",
+      "format": "npz",
+      "size": 387236,
+      "sha256": "5dcbc0e8bf2636fd86ad41098dd26580e3ba2ecf0a9c1614292a23485cb80eba",
+      "source": "local",
+      "license": "LicenseRef-Private-Review-Required",
+      "inputs": [
+        "1570 frame features"
+      ],
+      "outputs": [
+        "language probability"
+      ],
+      "preparation": {
+        "method": "bundled"
+      },
+      "profiles": [
+        "asr",
+        "default",
+        "dev",
+        "raspberry_pi"
+      ]
+    },
+    "preview": {
+      "path": "preview.npz",
+      "version": "sha256:ce8ed8ea8052e1d9",
+      "format": "npz",
+      "size": 217008,
+      "sha256": "ce8ed8ea8052e1d953fe22123ae0efdc00b5e7a94badf41f77bce9decef77bbf",
+      "source": "local",
+      "license": "LicenseRef-Private-Review-Required",
+      "inputs": [
+        "2560 streaming features"
+      ],
+      "outputs": [
+        "command, language, binary logits"
+      ],
+      "preparation": {
+        "method": "bundled"
+      },
+      "profiles": [
+        "asr",
+        "default",
+        "dev",
+        "raspberry_pi"
+      ]
+    },
+    "release": {
+      "path": "release.onnx",
+      "version": "sha256:f0afb4b8ec069b3c",
+      "format": "onnx",
+      "size": 154267,
+      "sha256": "f0afb4b8ec069b3ca92fc1eaa8656f00fcf327f0001a716d05af9de577a88f48",
+      "source": "local",
+      "license": "LicenseRef-Private-Review-Required",
+      "inputs": [
+        "x",
+        "h"
+      ],
+      "outputs": [
+        "scores",
+        "next"
+      ],
+      "preparation": {
+        "method": "bundled"
+      },
+      "profiles": [
+        "asr",
+        "default",
+        "dev",
+        "raspberry_pi"
+      ]
+    },
+    "onset_activity": {
+      "path": "rescue18.npz",
+      "version": "sha256:24ec8f4a4f84f647",
+      "format": "npz",
+      "size": 110804,
+      "sha256": "24ec8f4a4f84f6475fcd0064d048d5d932a4721e9a206d70f732b4526cb01368",
+      "source": "local",
+      "license": "LicenseRef-Private-Review-Required",
+      "inputs": [
+        "192 features"
+      ],
+      "outputs": [
+        "speech probability"
+      ],
+      "preparation": {
+        "method": "bundled"
+      },
+      "profiles": [
+        "asr",
+        "default",
+        "dev",
+        "raspberry_pi"
+      ]
+    },
+    "language_router": {
+      "path": "router.npz",
+      "version": "sha256:773fd1ca7c844b5c",
+      "format": "npz",
+      "size": 131237,
+      "sha256": "773fd1ca7c844b5c2c2d1c51cd52c1abed0f95e99fe0a88f87f73366013bb7d5",
+      "source": "local",
+      "license": "LicenseRef-Private-Review-Required",
+      "inputs": [
+        "3106 pooled features"
+      ],
+      "outputs": [
+        "language, command logits"
+      ],
+      "preparation": {
+        "method": "bundled"
+      },
+      "profiles": [
+        "asr",
+        "default",
+        "dev",
+        "raspberry_pi"
+      ]
+    },
+    "russian_adapter": {
+      "path": "russian.npz",
+      "version": "sha256:1e045e1d850072b3",
+      "format": "npz",
+      "size": 572878,
+      "sha256": "1e045e1d850072b33585e1ad63b90a1a2eba779b1ac2375b29425c3d429bb491",
+      "source": "local",
+      "license": "LicenseRef-Private-Review-Required",
+      "inputs": [
+        "1536 GigaAM features"
+      ],
+      "outputs": [
+        "34 residual logits"
+      ],
+      "preparation": {
+        "method": "bundled"
+      },
+      "profiles": [
+        "asr",
+        "default",
+        "dev",
+        "raspberry_pi"
+      ]
+    },
+    "acoustic_scene": {
+      "path": "scene.npz",
+      "version": "sha256:5fe482871e998b3d",
+      "format": "npz",
+      "size": 1001384,
+      "sha256": "5fe482871e998b3d19e8a9c2ec42152d7000ebcc6b6b3f555031dcb213006ea6",
+      "source": "local",
+      "license": "LicenseRef-Private-Review-Required",
+      "inputs": [
+        "13 spatial channels per frequency"
+      ],
+      "outputs": [
+        "near, echo, motor filter statistics"
+      ],
+      "preparation": {
+        "method": "bundled"
+      },
+      "profiles": [
+        "asr",
+        "default",
+        "dev",
+        "raspberry_pi"
+      ]
+    },
+    "speech_presence": {
+      "path": "silero_vad.onnx",
+      "version": "6.2.3",
+      "format": "onnx",
+      "size": 2327524,
+      "sha256": "1a153a22f4509e292a94e67d6f9b85e8deb25b4988682b7e174c65279d8788e3",
+      "source": "https://github.com/snakers4/silero-vad/blob/5cd7945676eb32225748052e2e6a0580e4686a08/src/silero_vad/data/silero_vad.onnx",
+      "license": "MIT",
+      "inputs": [
+        "input",
+        "state",
+        "sr"
+      ],
+      "outputs": [
+        "output",
+        "stateN"
+      ],
+      "preparation": {
+        "method": "bundled"
+      },
+      "profiles": [
+        "asr",
+        "default",
+        "dev",
+        "raspberry_pi"
+      ]
+    },
+    "spatial": {
+      "path": "spatial.npy",
+      "version": "sha256:0284c7f4cb3ccbff",
+      "format": "npy",
+      "size": 20672,
+      "sha256": "0284c7f4cb3ccbffe2683add938dfe23bc0e77478674f572c42cdf38dd37a731",
+      "source": "local",
+      "license": "LicenseRef-Private-Review-Required",
+      "inputs": [
+        "microphone spectra"
+      ],
+      "outputs": [
+        "array weights"
+      ],
+      "preparation": {
+        "method": "bundled"
+      },
+      "profiles": [
+        "asr",
+        "default",
+        "dev",
+        "raspberry_pi"
+      ]
+    },
+    "sentence_detector": {
+      "path": "sentence/acoustic.onnx",
+      "version": "sha256:1ab85910461c89d5",
+      "format": "onnx",
+      "size": 305601,
+      "sha256": "1ab85910461c89d51277d67c4253b51a5c894b06e106060518a2381a209cfffd",
+      "source": "local",
+      "license": "LicenseRef-Private-Review-Required",
+      "inputs": [
+        "features",
+        "memory"
+      ],
+      "outputs": [
+        "logits",
+        "next_memory"
+      ],
+      "preparation": {
+        "method": "bundled"
+      },
+      "profiles": [
+        "asr",
+        "default",
+        "dev",
+        "raspberry_pi"
+      ]
+    },
+    "sentence_parameters": {
+      "path": "sentence/acoustic.json",
+      "version": "sha256:26e6f5ffa964afa6",
+      "format": "json",
+      "size": 1000,
+      "sha256": "26e6f5ffa964afa6c76ec538876044e025f84fd4322ffd79fd3a908c29bd698d",
+      "source": "local",
+      "license": "LicenseRef-Private-Review-Required",
+      "inputs": [
+        "detector metadata"
+      ],
+      "outputs": [
+        "threshold, hidden size, checksum"
+      ],
+      "preparation": {
+        "method": "bundled"
+      },
+      "profiles": [
+        "asr",
+        "default",
+        "dev",
+        "raspberry_pi"
+      ]
+    },
+    "giga_original": {
+      "path": "v3_ctc.int8.onnx",
+      "version": "7f6d12bba540bd0b3bb1c198ad18d7e5b0f043c2",
+      "format": "onnx",
+      "size": 224721181,
+      "sha256": "ceb61454e2e1a2dec5872cbac1de0fe0a4271d1148f6b26b5bda53ff30a12acd",
+      "source": "https://huggingface.co/istupakov/gigaam-v3-onnx/resolve/7f6d12bba540bd0b3bb1c198ad18d7e5b0f043c2/v3_ctc.int8.onnx",
+      "license": "NOASSERTION",
+      "inputs": [
+        "features",
+        "feature_lengths"
+      ],
+      "outputs": [
+        "log_probs"
+      ],
+      "preparation": {
+        "method": "download"
+      },
+      "profiles": [
+        "build"
+      ]
+    },
+    "development_sources": {
+      "path": "speechocean_train.txt",
+      "version": "sha256:e83546f91fa74445",
+      "format": "txt",
+      "size": 37500,
+      "sha256": "e83546f91fa7444547b8c690ef004ad514eee1f7066d38ec87f7a6c847c84737",
+      "source": "https://raw.githubusercontent.com/jimbozhang/speechocean762/613968e3b0b789fc33936fb5eba1973176ba7d11/train/utt2spk",
+      "license": "NOASSERTION",
+      "inputs": [
+        "utterance"
+      ],
+      "outputs": [
+        "speaker (dev eligibility filter only)"
+      ],
+      "preparation": {
+        "method": "download"
+      },
+      "profiles": [
+        "dev"
+      ]
+    },
+    "english_asr": {
+      "path": "english_v8.onnx",
+      "version": "sha256:33edbbe82b92f396",
+      "format": "onnx",
+      "size": 131849209,
+      "sha256": "33edbbe82b92f3962f8e48853cf02d9be9ccbddf6fc1dbb5b85a74790bd6021c",
+      "source": "ctc_model + english_adapter",
+      "license": "NOASSERTION",
+      "inputs": [
+        "audio_signal",
+        "length"
+      ],
+      "outputs": [
+        "logprobs"
+      ],
+      "preparation": {
+        "method": "adapt",
+        "dependencies": [
+          "ctc_model",
+          "english_adapter"
+        ],
+        "layer": "/layers.16/norm_out/LayerNormalization_output_0",
+        "width": 512,
+        "rank": 32,
+        "classes": 1025
+      },
+      "profiles": [
+        "asr",
+        "default",
+        "dev",
+        "raspberry_pi"
+      ]
+    },
+    "russian_asr": {
+      "path": "giga_features.onnx",
+      "version": "sha256:fca6c9166efda39e",
+      "format": "onnx",
+      "size": 224721369,
+      "sha256": "fca6c9166efda39ed9699826e0110fc2e80276a237cc2509a6bdd3645b2c904d",
+      "source": "giga_original",
+      "license": "NOASSERTION",
+      "inputs": [
+        "features",
+        "feature_lengths"
+      ],
+      "outputs": [
+        "log_probs",
+        "/encoder/layers.10/norm_out/LayerNormalization_output_0",
+        "/encoder/layers.15/norm_out/LayerNormalization_output_0"
+      ],
+      "preparation": {
+        "method": "expose",
+        "dependencies": [
+          "giga_original"
+        ],
+        "layers": [
+          10,
+          15
+        ]
+      },
+      "profiles": [
+        "asr",
+        "default",
+        "dev",
+        "raspberry_pi"
+      ]
+    },
+    "voice_ru": {
+      "path": "ru_RU-denis-medium.onnx",
+      "version": "97f2183611472245675bc257b5849a85ad0e853e",
+      "format": "onnx",
+      "size": 63221984,
+      "sha256": "879bc365cb14d1380e3f5ed6044162ccf54c99f6161871569b7f830aec3ce841",
+      "source": "https://huggingface.co/rhasspy/piper-voices/resolve/97f2183611472245675bc257b5849a85ad0e853e/ru/ru_RU/denis/medium/ru_RU-denis-medium.onnx",
+      "license": "NOASSERTION",
+      "inputs": [
+        "input",
+        "input_lengths",
+        "scales"
+      ],
+      "outputs": [
+        "output"
+      ],
+      "preparation": {
+        "method": "download"
+      },
+      "profiles": [
+        "tts",
+        "default",
+        "dev",
+        "raspberry_pi"
+      ],
+      "sidecars": [
+        "voice_ru_config"
+      ]
+    },
+    "voice_ru_config": {
+      "path": "ru_RU-denis-medium.onnx.json",
+      "version": "97f2183611472245675bc257b5849a85ad0e853e",
+      "format": "json",
+      "size": 6196,
+      "sha256": "5891b94580ae739a8cdc5d17591db6800333f85164d13599aca893883d99b9eb",
+      "source": "https://huggingface.co/rhasspy/piper-voices/resolve/97f2183611472245675bc257b5849a85ad0e853e/ru/ru_RU/denis/medium/ru_RU-denis-medium.onnx.json",
+      "license": "NOASSERTION",
+      "inputs": [
+        "Piper metadata"
+      ],
+      "outputs": [
+        "audio settings and phoneme map"
+      ],
+      "preparation": {
+        "method": "download"
+      },
+      "profiles": [
+        "tts",
+        "default",
+        "dev",
+        "raspberry_pi"
+      ]
+    },
+    "voice_en": {
+      "path": "en_US-ljspeech-medium.onnx",
+      "version": "97f2183611472245675bc257b5849a85ad0e853e",
+      "format": "onnx",
+      "size": 63531379,
+      "sha256": "6f52a751e2349abe7a76735eb09dc1875298c77ea2342ffd2fef79ff81b87f22",
+      "source": "https://huggingface.co/rhasspy/piper-voices/resolve/97f2183611472245675bc257b5849a85ad0e853e/en/en_US/ljspeech/medium/en_US-ljspeech-medium.onnx",
+      "license": "NOASSERTION",
+      "inputs": [
+        "input",
+        "input_lengths",
+        "scales"
+      ],
+      "outputs": [
+        "output"
+      ],
+      "preparation": {
+        "method": "download"
+      },
+      "profiles": [
+        "tts",
+        "default",
+        "dev",
+        "raspberry_pi"
+      ],
+      "sidecars": [
+        "voice_en_config"
+      ]
+    },
+    "voice_en_config": {
+      "path": "en_US-ljspeech-medium.onnx.json",
+      "version": "97f2183611472245675bc257b5849a85ad0e853e",
+      "format": "json",
+      "size": 4972,
+      "sha256": "141d612cc0a95ed7efc1ca936b845c2364967f2e9217c5dbfcf69fc4d6c65860",
+      "source": "https://huggingface.co/rhasspy/piper-voices/resolve/97f2183611472245675bc257b5849a85ad0e853e/en/en_US/ljspeech/medium/en_US-ljspeech-medium.onnx.json",
+      "license": "NOASSERTION",
+      "inputs": [
+        "Piper metadata"
+      ],
+      "outputs": [
+        "audio settings and phoneme map"
+      ],
+      "preparation": {
+        "method": "download"
+      },
+      "profiles": [
+        "tts",
+        "default",
+        "dev",
+        "raspberry_pi"
+      ]
+    },
+    "ctc_model": {
+      "path": "sherpa-onnx-nemo-parakeet_tdt_ctc_110m-en-36000-int8/model.int8.onnx",
+      "version": "sha256:9177a9146cf32ee0",
+      "format": "onnx",
+      "size": 131652171,
+      "sha256": "9177a9146cf32ee0cc8152276ef95116f312018d316be37ccf57f7efea81fc1a",
+      "source": "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-nemo-parakeet_tdt_ctc_110m-en-36000-int8.tar.bz2",
+      "license": "NOASSERTION",
+      "inputs": [
+        "audio_signal",
+        "length"
+      ],
+      "outputs": [
+        "logprobs"
+      ],
+      "preparation": {
+        "method": "extract",
+        "archive_sha256": "17f945007b52ccd8b7200ffc7c5652e9e8e961dfdf479cefcabd06cf5703630b",
+        "member": "model.int8.onnx"
+      },
+      "profiles": [
+        "build"
+      ]
+    },
+    "ctc_tokens": {
+      "path": "sherpa-onnx-nemo-parakeet_tdt_ctc_110m-en-36000-int8/tokens.txt",
+      "version": "sha256:450e56bd2f036fe5",
+      "format": "txt",
+      "size": 9953,
+      "sha256": "450e56bd2f036fe5b6aa821865838cc5aa9d8b0106134ce9a9ba0664abe6cd10",
+      "source": "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-nemo-parakeet_tdt_ctc_110m-en-36000-int8.tar.bz2",
+      "license": "NOASSERTION",
+      "inputs": [
+        "token ID"
+      ],
+      "outputs": [
+        "token text"
+      ],
+      "preparation": {
+        "method": "extract",
+        "archive_sha256": "17f945007b52ccd8b7200ffc7c5652e9e8e961dfdf479cefcabd06cf5703630b",
+        "member": "tokens.txt"
+      },
+      "profiles": [
+        "asr",
+        "default",
+        "dev",
+        "raspberry_pi"
+      ]
+    },
+    "stream_encoder": {
+      "path": "sherpa-onnx-streaming-zipformer-small-ru-vosk-int8-2025-08-16/encoder.int8.onnx",
+      "version": "sha256:e0db705e94ec35d8",
+      "format": "onnx",
+      "size": 26214060,
+      "sha256": "e0db705e94ec35d803b1df4f40cda23d064e1142977c80ab288430b109777a9d",
+      "source": "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-streaming-zipformer-small-ru-vosk-int8-2025-08-16.tar.bz2",
+      "license": "NOASSERTION",
+      "inputs": [
+        "x",
+        "cached_key_0",
+        "cached_nonlin_attn_0",
+        "cached_val1_0",
+        "cached_val2_0",
+        "cached_conv1_0",
+        "cached_conv2_0",
+        "cached_key_1",
+        "cached_nonlin_attn_1",
+        "cached_val1_1",
+        "cached_val2_1",
+        "cached_conv1_1",
+        "cached_conv2_1",
+        "cached_key_2",
+        "cached_nonlin_attn_2",
+        "cached_val1_2",
+        "cached_val2_2",
+        "cached_conv1_2",
+        "cached_conv2_2",
+        "cached_key_3",
+        "cached_nonlin_attn_3",
+        "cached_val1_3",
+        "cached_val2_3",
+        "cached_conv1_3",
+        "cached_conv2_3",
+        "cached_key_4",
+        "cached_nonlin_attn_4",
+        "cached_val1_4",
+        "cached_val2_4",
+        "cached_conv1_4",
+        "cached_conv2_4",
+        "cached_key_5",
+        "cached_nonlin_attn_5",
+        "cached_val1_5",
+        "cached_val2_5",
+        "cached_conv1_5",
+        "cached_conv2_5",
+        "cached_key_6",
+        "cached_nonlin_attn_6",
+        "cached_val1_6",
+        "cached_val2_6",
+        "cached_conv1_6",
+        "cached_conv2_6",
+        "cached_key_7",
+        "cached_nonlin_attn_7",
+        "cached_val1_7",
+        "cached_val2_7",
+        "cached_conv1_7",
+        "cached_conv2_7",
+        "cached_key_8",
+        "cached_nonlin_attn_8",
+        "cached_val1_8",
+        "cached_val2_8",
+        "cached_conv1_8",
+        "cached_conv2_8",
+        "cached_key_9",
+        "cached_nonlin_attn_9",
+        "cached_val1_9",
+        "cached_val2_9",
+        "cached_conv1_9",
+        "cached_conv2_9",
+        "cached_key_10",
+        "cached_nonlin_attn_10",
+        "cached_val1_10",
+        "cached_val2_10",
+        "cached_conv1_10",
+        "cached_conv2_10",
+        "cached_key_11",
+        "cached_nonlin_attn_11",
+        "cached_val1_11",
+        "cached_val2_11",
+        "cached_conv1_11",
+        "cached_conv2_11",
+        "embed_states",
+        "processed_lens"
+      ],
+      "outputs": [
+        "encoder_out",
+        "new_cached_key_0",
+        "new_cached_nonlin_attn_0",
+        "new_cached_val1_0",
+        "new_cached_val2_0",
+        "new_cached_conv1_0",
+        "new_cached_conv2_0",
+        "new_cached_key_1",
+        "new_cached_nonlin_attn_1",
+        "new_cached_val1_1",
+        "new_cached_val2_1",
+        "new_cached_conv1_1",
+        "new_cached_conv2_1",
+        "new_cached_key_2",
+        "new_cached_nonlin_attn_2",
+        "new_cached_val1_2",
+        "new_cached_val2_2",
+        "new_cached_conv1_2",
+        "new_cached_conv2_2",
+        "new_cached_key_3",
+        "new_cached_nonlin_attn_3",
+        "new_cached_val1_3",
+        "new_cached_val2_3",
+        "new_cached_conv1_3",
+        "new_cached_conv2_3",
+        "new_cached_key_4",
+        "new_cached_nonlin_attn_4",
+        "new_cached_val1_4",
+        "new_cached_val2_4",
+        "new_cached_conv1_4",
+        "new_cached_conv2_4",
+        "new_cached_key_5",
+        "new_cached_nonlin_attn_5",
+        "new_cached_val1_5",
+        "new_cached_val2_5",
+        "new_cached_conv1_5",
+        "new_cached_conv2_5",
+        "new_cached_key_6",
+        "new_cached_nonlin_attn_6",
+        "new_cached_val1_6",
+        "new_cached_val2_6",
+        "new_cached_conv1_6",
+        "new_cached_conv2_6",
+        "new_cached_key_7",
+        "new_cached_nonlin_attn_7",
+        "new_cached_val1_7",
+        "new_cached_val2_7",
+        "new_cached_conv1_7",
+        "new_cached_conv2_7",
+        "new_cached_key_8",
+        "new_cached_nonlin_attn_8",
+        "new_cached_val1_8",
+        "new_cached_val2_8",
+        "new_cached_conv1_8",
+        "new_cached_conv2_8",
+        "new_cached_key_9",
+        "new_cached_nonlin_attn_9",
+        "new_cached_val1_9",
+        "new_cached_val2_9",
+        "new_cached_conv1_9",
+        "new_cached_conv2_9",
+        "new_cached_key_10",
+        "new_cached_nonlin_attn_10",
+        "new_cached_val1_10",
+        "new_cached_val2_10",
+        "new_cached_conv1_10",
+        "new_cached_conv2_10",
+        "new_cached_key_11",
+        "new_cached_nonlin_attn_11",
+        "new_cached_val1_11",
+        "new_cached_val2_11",
+        "new_cached_conv1_11",
+        "new_cached_conv2_11",
+        "new_embed_states",
+        "new_processed_lens"
+      ],
+      "preparation": {
+        "method": "extract",
+        "archive_sha256": "6ba68a01ff3c5445aaf2d61e9b97b026f1149dcc9049d11af3f44f55176341d8",
+        "member": "encoder.int8.onnx"
+      },
+      "profiles": [
+        "asr",
+        "default",
+        "dev",
+        "raspberry_pi"
+      ]
+    },
+    "stream_decoder": {
+      "path": "sherpa-onnx-streaming-zipformer-small-ru-vosk-int8-2025-08-16/decoder.onnx",
+      "version": "sha256:89b3088a9e20e1ef",
+      "format": "onnx",
+      "size": 2093080,
+      "sha256": "89b3088a9e20e1ef7f2e85ce1a3478afe6a9c4ac57369cabcc4beb8e95328ea0",
+      "source": "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-streaming-zipformer-small-ru-vosk-int8-2025-08-16.tar.bz2",
+      "license": "NOASSERTION",
+      "inputs": [
+        "y"
+      ],
+      "outputs": [
+        "decoder_out"
+      ],
+      "preparation": {
+        "method": "extract",
+        "archive_sha256": "6ba68a01ff3c5445aaf2d61e9b97b026f1149dcc9049d11af3f44f55176341d8",
+        "member": "decoder.onnx"
+      },
+      "profiles": [
+        "asr",
+        "default",
+        "dev",
+        "raspberry_pi"
+      ]
+    },
+    "stream_joiner": {
+      "path": "sherpa-onnx-streaming-zipformer-small-ru-vosk-int8-2025-08-16/joiner.int8.onnx",
+      "version": "sha256:b55784b071ab7512",
+      "format": "onnx",
+      "size": 259417,
+      "sha256": "b55784b071ab7512eab4c7c44e4f5478284ef33c83562cc6a249b972515a31e5",
+      "source": "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-streaming-zipformer-small-ru-vosk-int8-2025-08-16.tar.bz2",
+      "license": "NOASSERTION",
+      "inputs": [
+        "encoder_out",
+        "decoder_out"
+      ],
+      "outputs": [
+        "logit"
+      ],
+      "preparation": {
+        "method": "extract",
+        "archive_sha256": "6ba68a01ff3c5445aaf2d61e9b97b026f1149dcc9049d11af3f44f55176341d8",
+        "member": "joiner.int8.onnx"
+      },
+      "profiles": [
+        "asr",
+        "default",
+        "dev",
+        "raspberry_pi"
+      ]
+    },
+    "stream_tokens": {
+      "path": "sherpa-onnx-streaming-zipformer-small-ru-vosk-int8-2025-08-16/tokens.txt",
+      "version": "sha256:93bbbc0bae6b78c0",
+      "format": "txt",
+      "size": 6388,
+      "sha256": "93bbbc0bae6b78c0bbb743d4aa9fded3bb5ff3aac5f0200e3a769a5a05e0fdf6",
+      "source": "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-streaming-zipformer-small-ru-vosk-int8-2025-08-16.tar.bz2",
+      "license": "NOASSERTION",
+      "inputs": [
+        "token ID"
+      ],
+      "outputs": [
+        "token text"
+      ],
+      "preparation": {
+        "method": "extract",
+        "archive_sha256": "6ba68a01ff3c5445aaf2d61e9b97b026f1149dcc9049d11af3f44f55176341d8",
+        "member": "tokens.txt"
+      },
+      "profiles": [
+        "asr",
+        "default",
+        "dev",
+        "raspberry_pi"
+      ]
+    },
+    "tdt_decoder": {
+      "path": "sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8/decoder.int8.onnx",
+      "version": "sha256:4d097bae3bac5c96",
+      "format": "onnx",
+      "size": 7257753,
+      "sha256": "4d097bae3bac5c96018d5293ba39f1b657296102b142affda40378f38b020f41",
+      "source": "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8.tar.bz2",
+      "license": "NOASSERTION",
+      "inputs": [
+        "targets",
+        "target_length",
+        "states.1",
+        "onnx::Slice_3"
+      ],
+      "outputs": [
+        "outputs",
+        "prednet_lengths",
+        "states",
+        "162"
+      ],
+      "preparation": {
+        "method": "extract",
+        "archive_sha256": "32138e576b4f074155bb3c51f3a7c242c741948b5fce2c6e670cfbf43ccd4775",
+        "member": "decoder.int8.onnx"
+      },
+      "profiles": [
+        "asr",
+        "default",
+        "dev",
+        "raspberry_pi"
+      ]
+    },
+    "tdt_encoder": {
+      "path": "sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8/encoder.int8.onnx",
+      "version": "sha256:742e2e690c0e3c41",
+      "format": "onnx",
+      "size": 42502569,
+      "sha256": "742e2e690c0e3c4196a7563c78152828e6c11a8c91f8c9152844ea8541355837",
+      "source": "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8.tar.bz2",
+      "license": "NOASSERTION",
+      "inputs": [
+        "audio_signal",
+        "length"
+      ],
+      "outputs": [
+        "outputs",
+        "encoded_lengths"
+      ],
+      "preparation": {
+        "method": "extract",
+        "archive_sha256": "32138e576b4f074155bb3c51f3a7c242c741948b5fce2c6e670cfbf43ccd4775",
+        "member": "encoder.int8.onnx"
+      },
+      "profiles": [
+        "asr",
+        "default",
+        "dev",
+        "raspberry_pi"
+      ],
+      "sidecars": [
+        "tdt_encoder_weights"
+      ]
+    },
+    "tdt_joiner": {
+      "path": "sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8/joiner.int8.onnx",
+      "version": "sha256:77a29f3e5ac7d370",
+      "format": "onnx",
+      "size": 1739080,
+      "sha256": "77a29f3e5ac7d37074e0af465391b80f314015d5b97f0f90c6c7767f1d56f428",
+      "source": "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8.tar.bz2",
+      "license": "NOASSERTION",
+      "inputs": [
+        "encoder_outputs",
+        "decoder_outputs"
+      ],
+      "outputs": [
+        "outputs"
+      ],
+      "preparation": {
+        "method": "extract",
+        "archive_sha256": "32138e576b4f074155bb3c51f3a7c242c741948b5fce2c6e670cfbf43ccd4775",
+        "member": "joiner.int8.onnx"
+      },
+      "profiles": [
+        "asr",
+        "default",
+        "dev",
+        "raspberry_pi"
+      ]
+    },
+    "tdt_encoder_weights": {
+      "path": "sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8/encoder.int8.weights",
+      "version": "sha256:b6678f0e972a038e",
+      "format": "weights",
+      "size": 609820416,
+      "sha256": "b6678f0e972a038eb45f0f891c3a6be4a810131570e1d4b4702112a7b5aacfbb",
+      "source": "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8.tar.bz2",
+      "license": "NOASSERTION",
+      "inputs": [
+        "TDT encoder"
+      ],
+      "outputs": [
+        "external tensors"
+      ],
+      "preparation": {
+        "method": "extract",
+        "archive_sha256": "32138e576b4f074155bb3c51f3a7c242c741948b5fce2c6e670cfbf43ccd4775",
+        "member": "encoder.int8.weights"
+      },
+      "profiles": [
+        "asr",
+        "default",
+        "dev",
+        "raspberry_pi"
+      ]
+    },
+    "tdt_tokens": {
+      "path": "sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8/tokens.txt",
+      "version": "sha256:ec182b70dd42113a",
+      "format": "txt",
+      "size": 9384,
+      "sha256": "ec182b70dd42113aff6c5372c75cac58c952443eb22322f57bbd7f53977d497d",
+      "source": "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8.tar.bz2",
+      "license": "NOASSERTION",
+      "inputs": [
+        "token ID"
+      ],
+      "outputs": [
+        "token text"
+      ],
+      "preparation": {
+        "method": "extract",
+        "archive_sha256": "32138e576b4f074155bb3c51f3a7c242c741948b5fce2c6e670cfbf43ccd4775",
+        "member": "tokens.txt"
+      },
+      "profiles": [
+        "asr",
+        "default",
+        "dev",
+        "raspberry_pi"
+      ]
+    }
+  }
+}

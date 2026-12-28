@@ -1,0 +1,2 @@
+-r requirements-training.txt
+kaldi-native-fbank==1.24.0

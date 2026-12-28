@@ -1,0 +1,15 @@
+data:
+  seed: 51
+  jobs: 4
+  validation: 0.15
+  mixtures: 1
+  stop_copies: 4
+device: cpu
+threads: 2
+hidden: 64
+batch: 96
+chunk: 96
+epochs: 16
+patience: 6
+learning_rate: 0.003
+amp: false
